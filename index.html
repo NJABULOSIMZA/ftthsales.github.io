@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FTTH South Africa • Randburg • Fibre Special</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        
+        body {
+            background: #f0f5fa;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        /* MAIN CARD */
+        .ftth-card {
+            max-width: 1200px;
+            width: 100%;
+            background: white;
+            border-radius: 32px;
+            box-shadow: 0 30px 60px rgba(0,40,70,0.25);
+            overflow: hidden;
+            animation: slideUp 0.6s ease;
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        /* HEADER - FTTHSA BRANDING */
+        .header {
+            background: #13294b; /* deep navy */
+            padding: 25px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            border-bottom: 4px solid #00b7b7; /* teal accent */
+        }
+        
+        .logo-area h1 {
+            color: white;
+            font-size: 2.2rem;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            line-height: 1.2;
+        }
+        
+        .logo-area .domain {
+            color: #8fc7ff;
+            font-size: 1rem;
+            font-weight: 400;
+            display: block;
+        }
+        
+        .location {
+            background: rgba(0,183,183,0.15);
+            padding: 10px 28px;
+            border-radius: 100px;
+            color: white;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid rgba(255,255,255,0.2);
+            backdrop-filter: blur(4px);
+            font-size: 1.1rem;
+        }
+        
+        .location::before {
+            content: "📍";
+            font-size: 1.3rem;
+        }
+        
+        /* HERO BANNER - SPECIAL OFFER */
+        .hero-offer {
+            background: linear-gradient(145deg, #00b7b7, #0088aa);
+            padding: 30px 40px;
+            text-align: center;
+        }
+        
+        .offer-title {
+            color: white;
+            font-size: 2.2rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.02); text-shadow: 0 4px 15px rgba(0,255,255,0.5); }
+            100% { transform: scale(1); }
+        }
+        
+        .offer-sub {
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin-top: 8px;
+            opacity: 0.95;
+        }
+        
+        /* MAIN GRID */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            background: white;
+        }
+        
+        @media (max-width: 800px) {
+            .main-grid { grid-template-columns: 1fr; }
+        }
+        
+        /* LEFT SIDE - FIBRE FEATURES */
+        .features {
+            padding: 45px 40px;
+            border-right: 2px dashed #d0e2f2;
+        }
+        
+        .features h2 {
+            color: #13294b;
+            font-size: 2.2rem;
+            margin-bottom: 25px;
+            font-weight: 700;
+        }
+        
+        .feature-list {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .feature-item {
+            background: #f5faff;
+            border-radius: 24px;
+            padding: 22px 18px;
+            border-left: 5px solid #00b7b7;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.02);
+            transition: transform 0.2s;
+        }
+        
+        .feature-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px -10px #13294b40;
+        }
+        
+        .feature-icon {
+            font-size: 2.3rem;
+            margin-bottom: 12px;
+        }
+        
+        .feature-item h3 {
+            color: #13294b;
+            font-size: 1.2rem;
+            margin-bottom: 6px;
+        }
+        
+        .feature-item p {
+            color: #3a5775;
+            font-size: 0.9rem;
+        }
+        
+        /* REFERRAL SECTION - HIGHLIGHTED */
+        .referral-block {
+            background: linear-gradient(145deg, #13294b, #1e3a5f);
+            border-radius: 28px;
+            padding: 35px 30px;
+            margin-top: 30px;
+            color: white;
+            border: 3px solid #00b7b7;
+            box-shadow: 0 15px 30px -10px #13294b;
+            animation: glow 3s infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { box-shadow: 0 15px 30px -10px #13294b; }
+            to { box-shadow: 0 20px 40px -5px #00b7b7; }
+        }
+        
+        .referral-block h3 {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+            color: #00b7b7;
+            text-transform: uppercase;
+        }
+        
+        .referral-block .highlight {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: white;
+            background: #00b7b7;
+            display: inline-block;
+            padding: 5px 25px;
+            border-radius: 60px;
+            margin: 15px 0;
+            box-shadow: 0 5px 0 #007777;
+        }
+        
+        .referral-steps {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+        
+        .step {
+            background: rgba(255,255,255,0.1);
+            padding: 12px 20px;
+            border-radius: 60px;
+            font-weight: 500;
+            border: 1px solid #00b7b7;
+        }
+        
+        .share-badge {
+            background: #00b7b7;
+            color: #13294b;
+            padding: 12px 20px;
+            border-radius: 60px;
+            font-weight: 800;
+            font-size: 1.2rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        /* RIGHT SIDE - YOUR CONTACT CARD */
+        .contact-card {
+            background: #f8fcff;
+            padding: 45px 35px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .your-profile {
+            background: white;
+            border-radius: 36px;
+            padding: 40px 30px;
+            box-shadow: 0 25px 45px -18px #13294b;
+            border: 1px solid #d2e6ff;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .your-profile::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(145deg, #00b7b720, #0088aa20);
+            border-radius: 0 36px 0 100%;
+        }
+        
+        .trust-badge {
+            background: #13294b;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 60px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 20px;
+            border: 2px solid #00b7b7;
+        }
+        
+        .your-name {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #13294b;
+            line-height: 1.2;
+        }
+        
+        .your-role {
+            color: #00b7b7;
+            font-weight: 600;
+            font-size: 1.2rem;
+            margin: 5px 0 25px;
+            border-left: 4px solid #00b7b7;
+            padding-left: 15px;
+        }
+        
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 22px;
+            background: #f2f9ff;
+            padding: 16px 22px;
+            border-radius: 60px;
+            transition: all 0.2s;
+            border: 1px solid transparent;
+        }
+        
+        .contact-detail:hover {
+            border-color: #00b7b7;
+            background: white;
+            transform: translateX(5px);
+        }
+        
+        .detail-icon {
+            width: 50px;
+            height: 50px;
+            background: #13294b;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        .detail-text {
+            font-weight: 600;
+            color: #1e3a5f;
+            font-size: 1.2rem;
+        }
+        
+        .detail-text small {
+            font-size: 0.85rem;
+            color: #00b7b7;
+            font-weight: 400;
+            display: block;
+        }
+        
+        .action-buttons {
+            margin-top: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        
+        .btn-call {
+            background: #13294b;
+            color: white;
+            text-decoration: none;
+            padding: 20px;
+            text-align: center;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            border: 2px solid #00b7b7;
+            transition: all 0.2s;
+        }
+        
+        .btn-call:hover {
+            background: #1e3a5f;
+            transform: scale(1.02);
+            box-shadow: 0 10px 25px -5px #00b7b7;
+        }
+        
+        .btn-email {
+            background: white;
+            color: #13294b;
+            text-decoration: none;
+            padding: 16px;
+            text-align: center;
+            border-radius: 60px;
+            font-weight: 600;
+            border: 2px solid #13294b;
+            transition: all 0.2s;
+        }
+        
+        .btn-email:hover {
+            background: #f0f9ff;
+            border-color: #00b7b7;
+        }
+        
+        /* FOOTER */
+        .footer {
+            background: #13294b;
+            color: #99c7ff;
+            text-align: center;
+            padding: 18px;
+            font-size: 0.95rem;
+            border-top: 3px solid #00b7b7;
+        }
+        
+        /* QR CODE SIMULATION */
+        .qr-sim {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: #f2f9ff;
+            padding: 15px 22px;
+            border-radius: 60px;
+            margin-top: 25px;
+            border: 2px dashed #00b7b7;
+        }
+        
+        .qr-box {
+            width: 55px;
+            height: 55px;
+            background: repeating-linear-gradient(45deg, #13294b 0px, #13294b 6px, #f0f4fa 6px, #f0f4fa 12px);
+            border-radius: 16px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="ftth-card">
+    <!-- HEADER -->
+    <div class="header">
+        <div class="logo-area">
+            <h1>FTTH South Africa <span class="domain">ftthsa.co.za</span></h1>
+        </div>
+        <div class="location">
+            Randburg • Ferndale • Bryanston • Hillbrow • Surrounding suburbs
+        </div>
+    </div>
+    
+    <!-- HERO REFERRAL BANNER -->
+    <div class="hero-offer">
+        <div class="offer-title">🚀 REFER & GET REWARDED 🚀</div>
+        <div class="offer-sub">Share with 10 friends = free installation + 3 months free fibre</div>
+    </div>
+    
+    <!-- MAIN CONTENT -->
+    <div class="main-grid">
+        <!-- LEFT: FEATURES + REFERRAL DETAILS -->
+        <div class="features">
+            <h2>Why choose FTTHSA?</h2>
+            
+            <div class="feature-list">
+                <div class="feature-item">
+                    <div class="feature-icon">⚡</div>
+                    <h3>Fibre speed</h3>
+                    <p>Up to 1Gbps – work, stream, game</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>99.9% uptime</h3>
+                    <p>Reliable connection, day and night</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">💰</div>
+                    <h3>Affordable</h3>
+                    <p>Better value than ADSL/4G</p>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">🔧</div>
+                    <h3>Free installation</h3>
+                    <p>R1500 value – included</p>
+                </div>
+            </div>
+            
+            <!-- REFERRAL PROGRAM DETAIL (BIG & BOLD) -->
+            <div class="referral-block">
+                <h3>🎁 SPECIAL REFERRAL OFFER</h3>
+                <p style="font-size: 1.2rem; opacity: 0.9;">Here's how it works:</p>
+                
+                <div class="referral-steps">
+                    <span class="step">1️⃣ Sign up</span>
+                    <span style="color:#00b7b7; font-size:1.5rem;">→</span>
+                    <span class="step">2️⃣ Share with 10 friends</span>
+                    <span style="color:#00b7b7; font-size:1.5rem;">→</span>
+                    <span class="step">3️⃣ Get rewarded</span>
+                </div>
+                
+                <div class="highlight">FREE INSTALLATION + 3 MONTHS FREE</div>
+                
+                <p style="margin: 20px 0 10px; font-size: 1.1rem;">
+                    📢 Tell your neighbours, family, colleagues in Randburg!
+                </p>
+                
+                <div class="share-badge">
+                    <span>🔗</span> LIMITED TIME OFFER <span>🔗</span>
+                </div>
+                
+                <p style="margin-top: 20px; font-size: 0.95rem; color: #a0d0ff;">
+                    *Terms: 10 friends must sign up and mention your name. 3 months free credited after installation.
+                </p>
+            </div>
+        </div>
+        
+        <!-- RIGHT: YOUR CONTACT CARD -->
+        <div class="contact-card">
+            <div class="your-profile">
+                <div class="trust-badge">✅ YOUR LOCAL FIBRE EXPERT</div>
+                
+                <div class="your-name">Njabulo Simelane</div>
+                <div class="your-role">IT & Helpdesk • Sales</div>
+                
+                <!-- CONTACT DETAILS -->
+                <div class="contact-detail">
+                    <div class="detail-icon">📱</div>
+                    <div class="detail-text">
+                        <span id="phone-number">069 737 4136</span>
+                        <small>call or WhatsApp as for Njabulo Simelane</small>
+                    </div>
+                </div>
+                
+                <div class="contact-detail">
+                    <div class="detail-icon">✉️</div>
+                    <div class="detail-text">
+                        <span id="email-address">njabulo@gplat.co.za</span>
+                        <small>email for quick quote</small>
+                    </div>
+                </div>
+                
+                <div class="contact-detail">
+                    <div class="detail-icon">📍</div>
+                    <div class="detail-text">
+                        Randburg area & surrounding suburbs<br>
+                        <small>on-site support available</small>
+                    </div>
+                </div>
+                
+                <!-- CALL TO ACTION BUTTONS -->
+                <div class="action-buttons">
+                    <a href="#" class="btn-call" id="call-btn">
+                        📞 CALL NOW
+                    </a>
+                    <a href="#" class="btn-email" id="email-btn">
+                        ✉️ OR EMAIL ME
+                    </a>
+                </div>
+                
+               <!-- QR CODE SECTION - READY TO USE -->
+<div style="background: white; border-radius: 24px; padding: 25px; text-align: center; border: 3px solid #00b7b7; max-width: 400px; margin: 0 auto; font-family: Arial, sans-serif;">
+    
+    <!-- Your Name & Title -->
+    <div style="font-size: 1.8rem; font-weight: bold; color: #13294b;">Njabulo</div>
+    <div style="color: #00b7b7; font-weight: 600; margin-bottom: 15px;">IT & Sales • FTTH South Africa</div>
+    
+    <!-- QR CODE IMAGE - REAL WORKING CODE -->
+    <div style="background: white; padding: 15px; border-radius: 20px; display: inline-block; box-shadow: 0 10px 25px rgba(0,0,0,0.1);">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=BEGIN%3AVCARD%0AVERSION%3A3.0%0AN%3ANjabulo%0ATEL%3A%2B27697374136%0AEMAIL%3Anjabulo%40gplat.co.za%0AORG%3AFTTH%20South%20Africa%0ATITLE%3AIT%20%26%20Sales%0AADR%3A%3B%3B%3BRandburg%3BSouth%20Africa%3B%0AEND%3AVCARD" 
+             alt="Scan to save Njabulo's contact" 
+             style="width: 200px; height: 200px; border-radius: 15px;">
+    </div>
+    
+    <!-- Scan Instructions -->
+    <div style="margin: 15px 0 5px; font-size: 1.3rem; font-weight: bold; color: #13294b;">
+        ⚡ SCAN ME ⚡
+    </div>
+    <div style="color: #00b7b7; font-weight: 600; margin-bottom: 10px;">
+        to save my number
+    </div>
+    
+    <!-- Referral Reminder -->
+    <div style="background: #f0f9ff; padding: 12px; border-radius: 50px; color: #13294b; font-weight: 600; border: 2px dashed #00b7b7;">
+        📢 Mention "REFERRAL" when you call
+    </div>
+    
+    <!-- Your Contact Details (for people who can't scan) -->
+    <div style="margin-top: 20px; padding-top: 15px; border-top: 2px solid #e0f0ff;">
+        <div style="font-size: 1.3rem;">📞 <strong>069 737 4136</strong></div>
+        <div style="color: #3a5775; margin-top: 5px;">✉️ njabulo@gplat.co.za</div>
+    </div>
+    
+    <!-- Referral Offer Reminder -->
+    <div style="margin-top: 15px; background: #13294b; color: white; padding: 10px; border-radius: 50px; font-weight: 600;">
+        🎁 FREE installation + 3 months FREE when you refer 10 friends!
+    </div>
+</div>
+    </div>
+    
+    <!-- FOOTER -->
+    <div class="footer">
+        FTTH South Africa • www.ftthsa.co.za • Randburg fibre installations • Free installation + 3 months free for referrals
+    </div>
+</div>
+
+<script>
+    // ===== SET YOUR PERSONAL DETAILS HERE =====
+    const yourPhone = "069 737 4136";        
+    const yourEmail = "njabulo@gplat.co.za"; 
+    const yourName = "Njabulo Simelane";             
+    
+    // Update the page with your details
+    document.getElementById('phone-number').innerText = yourPhone;
+    document.getElementById('email-address').innerText = yourEmail;
+    
+    // Update name fields
+    document.querySelector('.your-name').innerText = yourName;
+    
+    // Create clickable links
+    const cleanPhone = yourPhone.replace(/\s/g, '');
+    // Handle phone format (assumes South African 0XX format)
+    const telLink = `tel:+27${cleanPhone.substring(1)}`; // removes first 0, adds +27
+    document.getElementById('call-btn').href = telLink;
+    document.getElementById('email-btn').href = `mailto:${yourEmail}`;
+    
+    // Also update any other name instances if needed
+    console.log("Ready for referrals! Share with 10 friends.");
+</script>
+
+</body>
+</html>
